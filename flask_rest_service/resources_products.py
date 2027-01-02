@@ -21,7 +21,7 @@ class ProductsList(restful.Resource):
 
 
         # ----- The regex param makes it search "like" things, the options one tells to be case insensitive
-        data = dict((key, {'$regex' : request.args.get(key), '$options' : '-i'}) for key in request.args.keys())
+        data = dict((key, {'$regex' : request.args.get(key), '$options' : 'i'}) for key in request.args.keys())
 
         # ----- Delete custom parameters from the request, since they are not in MongoDB -----
         # ----- And add filters to custom parameters : -----
